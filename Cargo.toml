@@ -7,7 +7,6 @@ license = "MIT OR Apache-2.0"
 authors = ["James Howard <jrobhoward@gmail.com>"]
 description = "Pure Rust library for zoned block device management (SMR/ZNS)"
 repository = "https://github.com/jrobhoward/zoned"
-homepage = "https://github.com/jrobhoward/zoned"
 documentation = "https://docs.rs/zoned"
 readme = "README.md"
 exclude = [
@@ -23,7 +22,7 @@ tokio = ["dep:tokio"]
 
 [dependencies]
 libc = "0.2"
-nix = { version = "0.31", features = ["ioctl"] }
+nix = { version = "0.32", features = ["ioctl"] }
 thiserror = "2.0"
 tokio = { version = "1", features = ["rt", "sync"], optional = true }
 

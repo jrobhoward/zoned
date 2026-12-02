@@ -2,6 +2,21 @@
 
 All notable changes to the `zoned` crate are documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- **`nix` 0.31 → 0.32.** `nix` is not part of the public API, so this needs
+  no change from callers.
+- **Package metadata**: dropped `homepage`, which repeated `repository`
+  (Cargo 1.100 warns about the duplicate).
+
+### Fixed
+
+- **FreeBSD `report_zones`**: the LBA conversion uses `checked_div`, which
+  clippy 1.100's `manual_checked_div` lint asks for and the FreeBSD CI job's
+  `clippy -D warnings` would otherwise reject. Behaviour is unchanged.
+
 ## [0.5.0]
 
 ### Added

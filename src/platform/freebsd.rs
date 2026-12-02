@@ -426,11 +426,9 @@ impl PlatformDevice {
     pub(crate) fn report_zones(&self, sector: Sector, max_zones: u32) -> Result<Vec<Zone>> {
         let count = max_zones.max(1) as usize;
 
-        let start_lba = if self.lba_scale > 0 {
-            sector.0 / self.lba_scale
-        } else {
-            sector.0
-        };
+        // `lba_scale` is 0 only if the sector-size query reported less than
+        // 512 bytes; the sector is then used as-is.
+        let start_lba = sector.0.checked_div(self.lba_scale).unwrap_or(sector.0);
 
         // FreeBSD's da driver builds the SCSI REPORT ZONES command with an
         // allocation length derived from entries_allocated. Some devices
