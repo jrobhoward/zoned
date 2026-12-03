@@ -362,6 +362,8 @@ fn report_all_zones____sda____zone_conditions_are_valid() {
                 }
             }
             ZoneType::SequentialWritePreferred => {}
+            // `ZoneType` is `#[non_exhaustive]`; nothing to check for others.
+            _ => {}
         }
     }
 

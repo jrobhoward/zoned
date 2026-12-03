@@ -139,7 +139,7 @@ Add `zoned` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-zoned = "0.5"
+zoned = "0.6"
 ```
 
 ### Opening a Device and Reporting Zones
@@ -319,7 +319,7 @@ internally — the same approach `tokio::fs` uses:
 
 ```toml
 [dependencies]
-zoned = { version = "0.5", features = ["tokio"] }
+zoned = { version = "0.6", features = ["tokio"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 

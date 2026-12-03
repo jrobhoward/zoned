@@ -4,10 +4,29 @@ All notable changes to the `zoned` crate are documented in this file.
 
 ## [Unreleased]
 
+## [0.6.0]
+
+### Breaking
+
+- **`ZonedError::Ioctl`'s `source` is a `std::io::Error`** instead of
+  `nix::errno::Errno`. A `nix` type in the public API made every `nix`
+  release a breaking change for `zoned`; now none is. The message is
+  unchanged, and `source.raw_os_error()` gives the errno:
+  `Some(libc::EINVAL)` where code compared with `Errno::EINVAL`.
+- **`ZonedError`, `ZoneType`, `ZoneCondition` and `DeviceModel` are
+  `#[non_exhaustive]`.** A `match` on one needs a wildcard arm (`_ => …`).
+  The last three mirror the kernel's values, so a later kernel, or a
+  backend, can add one without another breaking release.
+- **`Zone`, `DeviceInfo`, `DeviceIdentity`, `DeviceGeometry`, `DeviceLimits`,
+  `BlockSizes` and `DeviceProperties` are `#[non_exhaustive]`.** Their fields
+  stay public to read, but code outside `zoned` can no longer build them
+  with a struct literal; they come from the device (`report_zones`,
+  `device_info`, …). New fields can then be added in a minor release.
+
 ### Changed
 
-- **`nix` 0.31 → 0.32.** `nix` is not part of the public API, so this needs
-  no change from callers.
+- **`nix` 0.31 → 0.32.** With the change to `ZonedError::Ioctl` above, no
+  `nix` type is part of the public API any more.
 - **Package metadata**: dropped `homepage`, which repeated `repository`
   (Cargo 1.100 warns about the duplicate).
 

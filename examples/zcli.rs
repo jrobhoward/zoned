@@ -547,6 +547,7 @@ fn run_info(
     let mut conventional_count: u32 = 0;
     let mut seq_required_count: u32 = 0;
     let mut seq_preferred_count: u32 = 0;
+    let mut other_type_count: u32 = 0;
     let mut non_seq_count: u32 = 0;
     let mut reset_recommended_count: u32 = 0;
     let mut zone_list = Vec::new();
@@ -566,16 +567,22 @@ fn run_info(
             ZoneType::Conventional => conventional_count += 1,
             ZoneType::SequentialWriteRequired => seq_required_count += 1,
             ZoneType::SequentialWritePreferred => seq_preferred_count += 1,
+            // `ZoneType` is `#[non_exhaustive]`: a later kernel may add one.
+            _ => other_type_count += 1,
         }
         if all_zones {
             zone_list.push(zone);
         }
     }
 
-    let total_zones = conventional_count + seq_required_count + seq_preferred_count;
+    let total_zones =
+        conventional_count + seq_required_count + seq_preferred_count + other_type_count;
     println!("  Conventional:             {:>6}", conventional_count);
     println!("  Sequential Write Required:{:>6}", seq_required_count);
     println!("  Sequential Write Preferred:{:>5}", seq_preferred_count);
+    if other_type_count > 0 {
+        println!("  Other:                    {:>6}", other_type_count);
+    }
     println!("  Total:                    {:>6}", total_zones);
     if non_seq_count > 0 {
         println!("  Non-sequential active:    {:>6}", non_seq_count);

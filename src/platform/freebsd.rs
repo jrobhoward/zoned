@@ -220,7 +220,7 @@ impl PlatformDevice {
         unsafe { diocgsectorsize(file.as_raw_fd(), &mut sector_size) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: path.to_path_buf(),
-                source: e,
+                source: e.into(),
             }
         })?;
         if sector_size == 0 {
@@ -537,7 +537,7 @@ impl PlatformDevice {
         unsafe { diocgmediasize(self.file.as_raw_fd(), &mut media_size) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
         Ok(media_size)
@@ -595,7 +595,7 @@ impl PlatformDevice {
             }
             return Err(ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             });
         }
 
@@ -624,7 +624,7 @@ impl PlatformDevice {
         unsafe { dioczonecmd(self.file.as_raw_fd(), &mut args) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
 
@@ -650,7 +650,7 @@ impl PlatformDevice {
         unsafe { dioczonecmd(self.file.as_raw_fd(), &mut args) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
 
@@ -675,7 +675,7 @@ impl PlatformDevice {
         unsafe { dioczonecmd(self.file.as_raw_fd(), &mut args) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
 

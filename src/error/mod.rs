@@ -4,6 +4,7 @@ use crate::types::{Sector, ZoneIndex};
 
 /// Errors that can occur when interacting with zoned block devices.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum ZonedError {
     /// The device path does not exist.
     #[error("device not found: {path}")]
@@ -33,8 +34,9 @@ pub enum ZonedError {
     Ioctl {
         /// Device path.
         path: PathBuf,
-        /// Kernel errno.
-        source: nix::errno::Errno,
+        /// The kernel's error. [`std::io::Error::raw_os_error`] gives the
+        /// errno.
+        source: std::io::Error,
     },
 
     /// Failed to read a sysfs attribute.

@@ -113,6 +113,7 @@ impl std::fmt::Display for ZoneIndex {
 
 /// Type of a zone on a zoned block device.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum ZoneType {
     /// Conventional zone — random writes allowed, no write pointer.
     Conventional,
@@ -124,6 +125,7 @@ pub enum ZoneType {
 
 /// Current condition (state) of a zone.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum ZoneCondition {
     /// Not a write-pointer zone (conventional).
     NotWritePointer,
@@ -145,6 +147,7 @@ pub enum ZoneCondition {
 
 /// Descriptor for a single zone on the device.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Zone {
     /// Start sector of the zone.
     pub start: Sector,
@@ -167,6 +170,7 @@ pub struct Zone {
 
 /// Device-level information about a zoned block device.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct DeviceInfo {
     /// Zone size in 512-byte sectors.
     pub zone_size: Sector,
@@ -176,6 +180,7 @@ pub struct DeviceInfo {
 
 /// Model (type) of a zoned block device.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum DeviceModel {
     /// Not a zoned device.
     None,
@@ -187,6 +192,7 @@ pub enum DeviceModel {
 
 /// Device vendor and model identification from sysfs.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct DeviceIdentity {
     /// Device vendor string from sysfs, if available.
     pub vendor: Option<String>,
@@ -196,6 +202,7 @@ pub struct DeviceIdentity {
 
 /// Device geometry: zone layout and capacity.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct DeviceGeometry {
     /// Zone size in 512-byte sectors.
     pub chunk_sectors: Sector,
@@ -207,6 +214,7 @@ pub struct DeviceGeometry {
 
 /// Device I/O and zone limits.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct DeviceLimits {
     /// Maximum bytes for a zone append command (0 if unsupported).
     pub zone_append_max_bytes: u64,
@@ -222,6 +230,7 @@ pub struct DeviceLimits {
 
 /// Logical and physical block sizes.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct BlockSizes {
     /// Logical block size in bytes (0 if unavailable).
     pub logical_block_size: u32,
@@ -231,6 +240,7 @@ pub struct BlockSizes {
 
 /// Extended device information read from sysfs.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct DeviceProperties {
     /// Device model (none, host-aware, host-managed).
     pub model: DeviceModel,

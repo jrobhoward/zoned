@@ -112,6 +112,8 @@ fn cmd_list(device: &PathBuf) -> zoned::Result<()> {
             ZoneType::Conventional => "conv",
             ZoneType::SequentialWriteRequired => "seq-req",
             ZoneType::SequentialWritePreferred => "seq-pref",
+            // `ZoneType` is `#[non_exhaustive]`: a later kernel may add one.
+            _ => "other",
         };
 
         let used = match zone.write_pointer {

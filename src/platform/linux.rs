@@ -317,7 +317,7 @@ impl PlatformDevice {
         unsafe { blk_get_zone_sz(self.file.as_raw_fd(), &mut zone_size) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
 
@@ -326,7 +326,7 @@ impl PlatformDevice {
         unsafe { blk_get_nr_zones(self.file.as_raw_fd(), &mut nr_zones) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
 
@@ -386,7 +386,7 @@ impl PlatformDevice {
         }
         .map_err(|e| ZonedError::Ioctl {
             path: self.path.clone(),
-            source: e,
+            source: e.into(),
         })?;
 
         // Parse the response header
@@ -439,7 +439,7 @@ impl PlatformDevice {
         unsafe { blk_reset_zones(self.file.as_raw_fd(), &range) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
 
@@ -457,7 +457,7 @@ impl PlatformDevice {
         unsafe { blk_open_zones(self.file.as_raw_fd(), &range) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
 
@@ -475,7 +475,7 @@ impl PlatformDevice {
         unsafe { blk_close_zones(self.file.as_raw_fd(), &range) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
 
@@ -493,7 +493,7 @@ impl PlatformDevice {
         unsafe { blk_finish_zones(self.file.as_raw_fd(), &range) }.map_err(|e| {
             ZonedError::Ioctl {
                 path: self.path.clone(),
-                source: e,
+                source: e.into(),
             }
         })?;
 
