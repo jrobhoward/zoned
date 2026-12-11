@@ -11,7 +11,12 @@ documentation = "https://docs.rs/zoned"
 readme = "README.md"
 exclude = [
     ".github/",
+    ".gitignore",
+    "clippy.toml",
+    "deny.toml",
     "docs/HGST.md",
+    "docs/PLAN-deferred.md",
+    "scripts/",
 ]
 categories = ["filesystem", "hardware-support", "os::linux-apis"]
 keywords = ["zoned", "smr", "zns", "block-device", "shingled"]
